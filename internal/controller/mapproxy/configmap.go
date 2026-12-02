@@ -244,7 +244,7 @@ func addSourcesWithParams(obj *pdoknlv2.WMTS, sources map[string]Source, suffix 
 				}
 			default:
 				source.Coverage = SourceCoverage{
-					Srs:  "EPSG:28992",
+					Srs:  "EPSG:28992", //nolint:goconst
 					Bbox: []float64{-101552, 210360, 352820, 887600},
 				}
 			}

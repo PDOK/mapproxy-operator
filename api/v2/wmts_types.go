@@ -1,6 +1,7 @@
 package v2
 
 import (
+	"slices"
 	"strconv"
 	"strings"
 
@@ -8,12 +9,7 @@ import (
 	autoscalingv2 "k8s.io/api/autoscaling/v2"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-	"k8s.io/utils/strings/slices"
 )
-
-func init() {
-	SchemeBuilder.Register(&WMTS{}, &WMTSList{})
-}
 
 // +kubebuilder:object:root=true
 // +kubebuilder:storageversion
