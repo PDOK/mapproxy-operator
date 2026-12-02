@@ -2,6 +2,7 @@ package blobdownload
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	pdoknlv2 "github.com/pdok/mapproxy-operator/api/v2"
@@ -10,8 +11,6 @@ import (
 	"github.com/pdok/mapproxy-operator/internal/controller/types"
 	"github.com/pdok/mapproxy-operator/internal/controller/utils"
 	"github.com/pkg/errors"
-
-	"k8s.io/utils/strings/slices"
 
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/api/resource"
@@ -107,5 +106,6 @@ func getFilenameFromBlobKey(blobKey string) (string, error) {
 }
 
 func writeLine(sb *strings.Builder, format string, a ...any) { //nolint:goprintffuncname
-	sb.WriteString(fmt.Sprintf(format, a...) + "\n")
+	fmt.Fprintf(sb, format, a...)
+	sb.WriteByte('\n')
 }

@@ -12,6 +12,11 @@ import (
 	capabilitiesgenerator "github.com/pdok/ogc-capabilities-generator/pkg/config"
 )
 
+const (
+	formatPNG               = "image/png"
+	resourceTypeFeatureInfo = "FeatureInfo"
+)
+
 func MapWMTSToCapabilitiesGeneratorInput(wmts *v2.WMTS) (*capabilitiesgenerator.Config, error) {
 	accessContraints := wmts.Spec.Service.AccessConstraints
 	accessConstraintsString := "none"
@@ -222,7 +227,7 @@ func getLayerCapabilities(wmts *v2.WMTS, layer v2.WMTSLayer) wmts100.Layer {
 		Identifier:        layer.Identifier,
 		TileMatrixSetLink: getTileMatrixSetLinks(wmts),
 		ResourceURL:       getResourceUrls(wmts, &layer),
-		Format:            []string{"image/png"},
+		Format:            []string{formatPNG},
 	}
 
 	if wmts.Spec.Options.GetFeatureInfo {
@@ -237,7 +242,7 @@ func getLayerCapabilities(wmts *v2.WMTS, layer v2.WMTSLayer) wmts100.Layer {
 		var legendURL []*wmts100.LegendURL
 		if style.Legend.BlobKey != "" {
 			legendURL = []*wmts100.LegendURL{{
-				Format: "image/png",
+				Format: formatPNG,
 				Href:   fmt.Sprintf("%s%s/%s", url, layer.Identifier, "legend.png"),
 			}}
 		}
@@ -257,7 +262,7 @@ func getResourceUrls(wmts *v2.WMTS, layer *v2.WMTSLayer) []wmts100.ResourceURL {
 	baseRowColReference := "/{TileMatrixSet}/{TileMatrix}/{TileCol}/{TileRow}"
 
 	result := []wmts100.ResourceURL{{
-		Format:       "image/png",
+		Format:       formatPNG,
 		ResourceType: "tile",
 		Template:     layerBaseReference + baseRowColReference + ".png",
 	}}
@@ -266,22 +271,22 @@ func getResourceUrls(wmts *v2.WMTS, layer *v2.WMTSLayer) []wmts100.ResourceURL {
 		result = append(result,
 			wmts100.ResourceURL{
 				Format:       "text/html",
-				ResourceType: "FeatureInfo",
+				ResourceType: resourceTypeFeatureInfo,
 				Template:     layerBaseReference + baseRowColReference + "/{I}/{J}.html",
 			},
 			wmts100.ResourceURL{
 				Format:       "text/xml",
-				ResourceType: "FeatureInfo",
+				ResourceType: resourceTypeFeatureInfo,
 				Template:     layerBaseReference + baseRowColReference + "/{I}/{J}.xml",
 			},
 			wmts100.ResourceURL{
 				Format:       "application/json",
-				ResourceType: "FeatureInfo",
+				ResourceType: resourceTypeFeatureInfo,
 				Template:     layerBaseReference + baseRowColReference + "/{I}/{J}.json",
 			},
 			wmts100.ResourceURL{
 				Format:       "text/plain",
-				ResourceType: "FeatureInfo",
+				ResourceType: resourceTypeFeatureInfo,
 				Template:     layerBaseReference + baseRowColReference + "/{I}/{J}.txt",
 			})
 	}
